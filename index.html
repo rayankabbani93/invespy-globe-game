@@ -6803,7 +6803,7 @@ const App = (() => {
     const ls = LiveScores.get(), j = ls.reps.Joseph, g = ls.reps.Gaelle;
     const ry = ls.reps.Rayan || { owner: "Rayan", displayName: "Rayan (Executive)", color: "#ffc94d", points: 0, sent: { total: 0, email: 0, linkedin: 0, whatsapp: 0 }, replies: 0, replyRatePct: 0, meetingsBooked: 0, meetingsHeld: 0, bookingConversionPct: 0, dealsSigned: 0, optOuts: 0, bounces: 0, contactableDevelopers: 0, comparableDevelopers: 0, byBand: {} };
     const ex = ls.executiveRescue || { fu3Sent: ry.sent.total, replies: ry.replies, meetingsBooked: ry.meetingsBooked, meetingsHeld: ry.meetingsHeld, dealsSigned: ry.dealsSigned, points: ry.points };
-    const leaderBadge = ls.leader.byConversion === "Tied" ? '<span class="tag real">LIVE - 0 Events Yet</span> <button class="btn sm" data-act="syncnow">Sync Now</button>' : '<span class="tag star">🏆 Conversion Leader: ' + esc(ls.leader.byConversion) + '</span>';
+    const leaderBadge = (ls.leader.byConversion === "Tied" && !ls.weeklyReports) ? '<span class="tag real">LIVE - 0 Events Yet</span> <button class="btn sm" data-act="syncnow">Sync Now</button>' : '<span class="tag star">🏆 Conversion Leader: ' + esc(ls.leader.byConversion) + '</span>';
     let h = '<div class="card" style="margin-bottom:12px;border-color:rgba(255,201,77,.45)"><div class="row" style="margin-bottom:6px"><b class="grow" style="color:#ffc94d">Executive Rescue Layer: Rayan (Executive)</b><span class="tag real">FOLLOW-UP 3</span></div>' +
       '<div class="small muted" style="margin-bottom:8px">Autonomous leadership Follow-Up 3 on Day 15 to 16 across all 108 Option A markets (ZERO contact PII).</div>' +
       '<div class="ls-grid"><div><b>' + fmt(ex.fu3Sent) + '</b><span>FU3 Sent</span></div><div><b>' + fmt(ex.replies) + '</b><span>Replies</span></div><div><b>' + fmt(ex.meetingsBooked) + '</b><span>Booked from FU3</span></div><div><b style="color:#ffc94d">' + fmt(ex.points) + '</b><span>Exec Points</span></div></div></div>';
@@ -6818,6 +6818,20 @@ const App = (() => {
       '<tr><td>Opt-outs / Bounces</td><td class="n neg">' + fmt(j.optOuts) + ' / ' + fmt(j.bounces) + '</td><td class="n neg">' + fmt(g.optOuts) + ' / ' + fmt(g.bounces) + '</td><td class="n neg">' + fmt(ry.optOuts) + ' / ' + fmt(ry.bounces) + '</td></tr>' +
       '<tr><td>Contactable Developers (Option A)</td><td class="n">' + fmt(j.contactableDevelopers) + ' / ' + fmt(j.comparableDevelopers) + '</td><td class="n">' + fmt(g.contactableDevelopers) + ' / ' + fmt(g.comparableDevelopers) + '</td><td class="n">' + fmt(ry.contactableDevelopers) + ' / ' + fmt(ry.comparableDevelopers) + '</td></tr>' +
       '</table>' + rulesLegendHtml() + '</div>';
+    if (ls.weeklyReports) { const wr = ls.weeklyReports, wj = wr.Joseph || {}, wg = wr.Gaelle || {};
+      const n = v => (v === null || v === undefined) ? '<span class="muted">Not reported</span>' : (typeof v === 'number' ? fmt(v) : esc(v));
+      const row = (label, a, b) => '<tr><td>' + label + '</td><td class="n">' + n(a) + '</td><td class="n">' + n(b) + '</td></tr>';
+      const js = wj.sent || {}, gs = wg.sent || {};
+      h += '<div class="card" style="margin-bottom:12px"><div class="row" style="margin-bottom:8px"><b class="grow">Weekly Reports from Joseph and Gaelle</b><span class="tag real">VERIFIED FROM EMAIL</span></div>' +
+        '<table class="tbl"><tr><th>Weekly report figure</th><th class="n" style="color:#4da3ff">Joseph</th><th class="n" style="color:#ff7ac3">Gaelle</th></tr>' +
+        row('Report period', wj.period, wg.period) +
+        row('Emails sent', js.email, gs.email) + row('LinkedIn sent', js.linkedin, gs.linkedin) + row('WhatsApp sent', js.whatsapp, gs.whatsapp) +
+        row('Messages sent (total)', js.total, gs.total) +
+        row('Replies received', wj.replies, wg.replies) + row('Meetings booked', wj.meetingsBooked, wg.meetingsBooked) + row('Meetings held', wj.meetingsHeld, wg.meetingsHeld) +
+        row('Bounces', wj.bounces, wg.bounces) + row('Points from weekly report', wj.points, wg.points) +
+        '</table><div class="small muted" style="margin-top:8px">' + esc(wr.note || '') + '</div>' +
+        (wg.unconfirmed && wg.unconfirmed.length ? '<div class="small muted" style="margin-top:4px">Gaelle: ' + esc(wg.unconfirmed.join('; ')) + '.</div>' : '') + '</div>';
+    }
     h += '<div class="card" style="margin-bottom:12px"><div class="h" style="margin-top:0">By Timezone Band (6-Band Clustering)</div><table class="tbl"><tr><th>Band</th><th class="n">Joseph</th><th class="n">Gaelle</th><th class="n" style="color:#ffc94d">Rayan (Exec)</th></tr>' +
       ["Dubai", "Europe", "UK", "US_East", "US_West", "APAC"].map(b => {
         const jb = (j.byBand && j.byBand[b]) || { points: 0, sent: 0, replies: 0, meetingsBooked: 0 };
@@ -6981,7 +6995,7 @@ const App = (() => {
   function liveEvRow(e) {
     const pCol = e.rep === "Joseph" ? "#4da3ff" : (e.rep === "Rayan" ? "#ffc94d" : "#ff7ac3");
     const disp = e.rep === "Rayan" ? "Rayan (Executive)" : e.rep;
-    const ch = String(e.channel || "").toUpperCase();
+    const ch = e.channel === "weekly report" ? "weekly report" : String(e.channel || "").toUpperCase();
     const ptsCls = e.points < 0 ? "neg" : "pos";
     const cnt = e.count && e.count > 1 ? " x" + e.count : "";
     return '<div class="ls-ev"><span class="dot" style="background:' + pCol + ';flex:0 0 auto"></span><div class="grow" style="min-width:0"><b style="color:' + pCol + '">' + esc(disp) + '</b> ' + esc(liveEventLabel(e.event)) + cnt + ' <span class="muted">(' + esc(e.country) + ', ' + esc(ch) + ')</span></div><b class="' + ptsCls + ' nowrap">' + U.signed(e.points) + '</b><span class="muted small nowrap">' + esc(formatDubaiTs(e.ts)) + '</span></div>';
@@ -6999,7 +7013,7 @@ const App = (() => {
     const totSent = (j.sent.total || 0) + (g.sent.total || 0) + (ry.sent.total || 0);
     const totRep = (j.replies || 0) + (g.replies || 0) + (ry.replies || 0);
     const totMtg = (j.meetingsBooked || 0) + (g.meetingsBooked || 0) + (ry.meetingsBooked || 0);
-    const leaderTxt = ls.leader.byConversion === "Tied" ? "LIVE (0 events)" : ("Leader: " + ls.leader.byConversion);
+    const leaderTxt = (ls.leader.byConversion === "Tied" && !ls.weeklyReports) ? "LIVE (0 events)" : ("Leader: " + ls.leader.byConversion);
     $("hudStats").innerHTML = '<span><span class="pos">●</span> <b>' + live.length + '</b> <span class="muted">countries in working hours</span></span><span>📨 <b>' + fmt(totSent) + '</b> <span class="muted">sent</span></span><span>↩️ <b>' + fmt(totRep) + '</b> <span class="muted">replies</span></span><span>📅 <b>' + fmt(totMtg) + '</b> <span class="muted">booked</span></span><span class="ls-leader">🏆 ' + esc(leaderTxt) + '</span><span class="hideM">' + REAL().replace("Real: book", "Option A 54/54 + Exec") + "</span>";
 
     const repCard = (r) => {
