@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "mode": "live",
-  "updatedAt": "2026-12-21T13:32:14+04:00",
+  "updatedAt": "2026-12-28T08:35:40+04:00",
   "timezone": "Asia/Dubai (UTC+4)",
   "piiPolicy": "ZERO_PII_AGGREGATE_ONLY",
   "rules": {
@@ -27,53 +27,53 @@
       "countriesAssigned": 54,
       "comparableDevelopers": 3398,
       "contactableDevelopers": 1935,
-      "points": 1435,
+      "points": 2462,
       "sent": {
-        "total": 845,
-        "email": 719,
-        "linkedin": 96,
-        "whatsapp": 30
+        "total": 1267,
+        "email": 1060,
+        "linkedin": 142,
+        "whatsapp": 65
       },
-      "replies": 4,
-      "replyRatePct": 0.47,
-      "meetingsBooked": 1,
-      "meetingsHeld": 3,
-      "bookingConversionPct": 0.12,
-      "replyToBookingPct": 25.0,
+      "replies": 16,
+      "replyRatePct": 1.26,
+      "meetingsBooked": 3,
+      "meetingsHeld": 5,
+      "bookingConversionPct": 0.24,
+      "replyToBookingPct": 18.75,
       "dealsSigned": 0,
-      "optOuts": 0,
+      "optOuts": 1,
       "bounces": 0,
-      "penaltyPoints": 0,
+      "penaltyPoints": -15,
       "byChannel": {
         "email": {
-          "sent": 719,
-          "replies": 4,
+          "sent": 1060,
+          "replies": 16,
           "meetingsBooked": 0,
           "meetingsHeld": 0,
           "dealsSigned": 0,
-          "optOuts": 0,
+          "optOuts": 1,
           "bounces": 0,
-          "points": 759
+          "points": 1205
         },
         "linkedin": {
-          "sent": 96,
+          "sent": 142,
           "replies": 0,
           "meetingsBooked": 0,
           "meetingsHeld": 0,
           "dealsSigned": 0,
           "optOuts": 0,
           "bounces": 0,
-          "points": 96
+          "points": 142
         },
         "whatsapp": {
-          "sent": 30,
+          "sent": 65,
           "replies": 0,
           "meetingsBooked": 0,
           "meetingsHeld": 0,
           "dealsSigned": 0,
           "optOuts": 0,
           "bounces": 0,
-          "points": 30
+          "points": 65
         }
       },
       "byBand": {
@@ -2121,6 +2121,97 @@
   },
   "recentEvents": [
     {
+      "ts": "2026-12-25T15:26:32+04:00",
+      "rep": "Joseph",
+      "country": "Not split by country",
+      "countryKey": null,
+      "band": null,
+      "channel": "email",
+      "event": "email_sent",
+      "count": 341,
+      "points": 341,
+      "source": "weekly_report",
+      "basis": "Emails sent 341"
+    },
+    {
+      "ts": "2026-12-25T15:26:32+04:00",
+      "rep": "Joseph",
+      "country": "Not split by country",
+      "countryKey": null,
+      "band": null,
+      "channel": "linkedin",
+      "event": "linkedin_sent",
+      "count": 46,
+      "points": 46,
+      "source": "weekly_report",
+      "basis": "LinkedIn reached 46"
+    },
+    {
+      "ts": "2026-12-25T15:26:32+04:00",
+      "rep": "Joseph",
+      "country": "Not split by country",
+      "countryKey": null,
+      "band": null,
+      "channel": "whatsapp",
+      "event": "whatsapp_sent",
+      "count": 35,
+      "points": 35,
+      "source": "weekly_report",
+      "basis": "WhatsApp reached 35"
+    },
+    {
+      "ts": "2026-12-25T15:26:32+04:00",
+      "rep": "Joseph",
+      "country": "Not split by country",
+      "countryKey": null,
+      "band": null,
+      "channel": "email",
+      "event": "reply",
+      "count": 12,
+      "points": 120,
+      "source": "weekly_report",
+      "basis": "Replies received: 12 developers sent a human reply"
+    },
+    {
+      "ts": "2026-12-25T15:26:32+04:00",
+      "rep": "Joseph",
+      "country": "Not split by country",
+      "countryKey": null,
+      "band": null,
+      "channel": "weekly report",
+      "event": "meeting_booked",
+      "count": 2,
+      "points": 200,
+      "source": "weekly_report",
+      "basis": "Meetings booked: 2"
+    },
+    {
+      "ts": "2026-12-25T15:26:32+04:00",
+      "rep": "Joseph",
+      "country": "Not split by country",
+      "countryKey": null,
+      "band": null,
+      "channel": "weekly report",
+      "event": "meeting_held",
+      "count": 2,
+      "points": 300,
+      "source": "weekly_report",
+      "basis": "Meetings held: 2"
+    },
+    {
+      "ts": "2026-12-25T15:26:32+04:00",
+      "rep": "Joseph",
+      "country": "Not split by country",
+      "countryKey": null,
+      "band": null,
+      "channel": "email",
+      "event": "opt_out",
+      "count": 1,
+      "points": -15,
+      "source": "weekly_report",
+      "basis": "Opt-out: 1 developer asked to be removed"
+    },
+    {
       "ts": "2026-12-18T15:56:46+04:00",
       "rep": "Joseph",
       "country": "Not split by country",
@@ -2265,34 +2356,34 @@
     }
   ],
   "weeklyReports": {
-    "appliedAt": "2026-12-21T13:32:14+04:00",
-    "note": "Loaded from the weekly reports Joseph and Gaelle emailed to Rayan. Neither report splits activity by country, so country and timezone band totals stay at 0. Fields a report does not state show as Not reported and are not scored.",
+    "appliedAt": "2026-12-28T08:35:40+04:00",
+    "note": "Joseph's figures are from his weekly report for 21 to 25 December 2026. Gaelle has not emailed a report for that week, so her column still shows 12 to 18 December 2026. Neither report splits activity by country, so country and timezone band totals stay at 0. Fields a report does not state show as Not reported and are not scored. Leaderboard totals add each loaded weekly report.",
     "Joseph": {
-      "period": "14 to 18 December 2026",
-      "reportReceivedAt": "2026-12-18T15:56:46+04:00",
+      "period": "21 to 25 December 2026",
+      "reportReceivedAt": "2026-12-25T15:26:32+04:00",
       "source": "Weekly Developer Outreach Report emailed by Joseph, with attached PDF",
       "sent": {
-        "email": 719,
-        "linkedin": 96,
-        "whatsapp": 30,
-        "total": 845
+        "email": 341,
+        "linkedin": 46,
+        "whatsapp": 35,
+        "total": 422
       },
-      "replies": 4,
-      "meetingsBooked": 1,
-      "meetingsHeld": 3,
+      "replies": 12,
+      "meetingsBooked": 2,
+      "meetingsHeld": 2,
       "dealsSigned": 0,
-      "optOuts": null,
+      "optOuts": 1,
       "bounces": null,
       "otherReported": {
-        "activities": 852,
-        "freeListings": 256
+        "activities": 436,
+        "freeListings": 35
       },
       "notReported": [
-        "optOuts",
-        "bounces"
+        "bounces",
+        "dealsSigned"
       ],
-      "points": 1435,
-      "pointsFormula": "719 x email_sent + 96 x linkedin_sent + 30 x whatsapp_sent + 4 x reply + 1 x meeting_booked + 3 x meeting_held"
+      "points": 1027,
+      "pointsFormula": "341 x email_sent + 46 x linkedin_sent + 35 x whatsapp_sent + 12 x reply + 2 x meeting_booked + 2 x meeting_held + 1 x opt_out"
     },
     "Gaelle": {
       "period": "12 to 18 December 2026",
